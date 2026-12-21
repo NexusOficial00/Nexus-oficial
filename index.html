@@ -349,6 +349,50 @@ const contadores=document.querySelectorAll('.contador');
 const obsCont=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){let el=entry.target,alvo=+el.dataset.alvo,atual=0;let timer=setInterval(()=>{atual++;el.innerText=atual;if(atual>=alvo) clearInterval(timer);},25);obsCont.unobserve(el);}});},{threshold:0.5});
 contadores.forEach(c=>obsCont.observe(c));
 </script>
+<!-- NEXUS INVESTIMENTO + EMAIL - VERSÃO ESCURA -->
+<style>
+.nexus-dark{max-width:1000px;margin:0 auto;padding:40px 20px;text-align:center;color:white}
+.nexus-dark h2{font-size:30px;margin:20px 0 10px}
+.nexus-dark h2 span{color:#38bdf8}
+.nexus-dark p.sub{color:#94a3b8;font-size:15px;max-width:600px;margin:0 auto 20px;line-height:1.6}
+.inv-tabs2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.inv-tab2{background:#101d30;color:white;border:1px solid #1e293b;padding:11px 20px;border-radius:30px;font-weight:700;cursor:pointer}
+.inv-tab2.ativo{background:#38bdf8;color:#08111f}
+.inv-box2{display:none;background:#101d30;border:1px solid #1e293b;border-radius:20px;padding:24px;max-width:650px;margin:18px auto;text-align:left}
+.inv-box2.ativo{display:block}
+.inv-box2 .preco{font-size:34px;font-weight:800;color:#38bdf8}
+.inv-box2 ul{list-style:none;margin:12px 0;line-height:1.9;font-size:15px;color:#cbd5e1}
+.inv-btn2{width:100%;background:#38bdf8;color:#08111f;border:none;padding:14px;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer}
+.nexus-footer2{background:#020617;border-top:1px solid #1e293b;padding:35px 20px;text-align:center;margin-top:30px;color:white}
+.nexus-email2{display:inline-block;background:white;color:#0284c7;font-weight:800;padding:12px 20px;border-radius:30px;margin-top:12px;text-decoration:none}
+</style>
+
+<div class="nexus-dark">
+<h2>Invista no <span>Nexus</span> 💙</h2>
+<p class="sub">Escolha como quer fazer parte e crescer junto com o projeto.</p>
+<div class="inv-tabs2">
+<button class="inv-tab2 ativo" onclick="mostrarInv2('apoiador',this)">💙 Apoiador R$10</button>
+<button class="inv-tab2" onclick="mostrarInv2('parceiro',this)">🚀 Parceiro R$50</button>
+<button class="inv-tab2" onclick="mostrarInv2('investidor',this)">👑 Investidor R$200</button>
+</div>
+<div id="inv2-apoiador" class="inv-box2 ativo"><div class="preco">R$ 10</div><h3>Apoiador Nexus</h3><ul><li>✅ Nome na página de apoiadores</li><li>✅ Novidades antes de todo mundo</li><li>✅ Selo de Apoiador</li></ul><button class="inv-btn2" onclick="queroInv2('Apoiador - R$ 10')">Quero ser Apoiador 💙</button></div>
+<div id="inv2-parceiro" class="inv-box2"><div class="preco">R$ 50</div><h3>Parceiro Nexus</h3><ul><li>✅ Tudo do Apoiador</li><li>✅ Nome + link em destaque</li><li>✅ Participa das decisões</li></ul><button class="inv-btn2" onclick="queroInv2('Parceiro - R$ 50')">Quero ser Parceiro 🚀</button></div>
+<div id="inv2-investidor" class="inv-box2"><div class="preco">R$ 200</div><h3>Investidor Nexus</h3><ul><li>✅ Tudo do Parceiro</li><li>✅ Conversa direta com o criador</li><li>✅ Nome como Investidor Oficial</li></ul><button class="inv-btn2" onclick="queroInv2('Investidor - R$ 200')">Quero ser Investidor 👑</button></div>
+<p style="font-size:12px;color:#64748b;margin-top:10px">Apoio para ajudar o projeto a crescer. Sem promessa de lucro.</p>
+</div>
+
+<div class="nexus-footer2">
+<h3>NEXUS 💙</h3>
+<p style="color:#94a3b8">Quer investir ou fazer parceria? Fala com a gente:</p>
+<a class="nexus-email2" href="mailto:ProjetoNexusoficial00@gmail.com">📧 ProjetoNexusoficial00@gmail.com</a>
+<p style="font-size:12px;color:#64748b;margin-top:14px">© 2026 Nexus • Feito com uma ideia inovadora</p>
+</div>
+
+<script>
+function mostrarInv2(id,btn){document.querySelectorAll('.inv-box2').forEach(b=>b.classList.remove('ativo'));document.querySelectorAll('.inv-tab2').forEach(b=>b.classList.remove('ativo'));document.getElementById('inv2-'+id).classList.add('ativo');btn.classList.add('ativo');}
+function queroInv2(plano){window.location.href="mailto:ProjetoNexusoficial00@gmail.com?subject="+encodeURIComponent("Quero investir - "+plano)+"&body="+encodeURIComponent("Olá! Quero investir no Projeto Nexus. Plano: "+plano);}
+</script>
+<!-- FIM VERSÃO ESCURA -->
 </body>
 </html>
 
