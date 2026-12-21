@@ -244,5 +244,34 @@ function compartilharNexus(){
   }
 }
 </script>
+<!-- SITE SABE QUEM É VOCÊ -->
+<div id="saudacao-nexus" style="display:none;background:#38bdf8;color:white;text-align:center;padding:12px 15px;font-weight:700;font-size:15px;position:sticky;top:0;z-index:1000">
+  Olá, <span id="nome-user"></span> 👋 Bem-vindo de volta ao Nexus!
+</div>
+
+<script>
+// Mostra o nome se já cadastrou
+function mostrarNome(){
+  var nome = localStorage.getItem('nexus_nome');
+  if(nome){
+    document.getElementById('saudacao-nexus').style.display = 'block';
+    document.getElementById('nome-user').innerText = nome.split(' ')[0];
+    var tela = document.getElementById('tela-cadastro');
+    if(tela) tela.style.display = 'none';
+  }
+}
+mostrarNome();
+
+// Quando cadastrar, salva o nome também
+document.addEventListener('click', function(e){
+  if(e.target.innerText && e.target.innerText.includes('Cadastrar')){
+    var inputs = document.querySelectorAll('#tela-cadastro input');
+    if(inputs[0] && inputs[0].value){
+      localStorage.setItem('nexus_nome', inputs[0].value);
+      setTimeout(mostrarNome, 300);
+    }
+  }
+});
+</script>
 </body>
 </html>
