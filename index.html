@@ -98,5 +98,48 @@
   </section>
 </main>
 <footer><div class="wrap foot"><div><strong style="color:#eaf2ff;letter-spacing:.16em">NEXUS</strong><div>Tecnologia para conectar possibilidades.</div></div><div>© 2026 NEXUS. Projeto em desenvolvimento.</div></div></footer>
+<!-- NEXUS IA -->
+<style>
+#nexus-btn{position:fixed;bottom:20px;right:20px;width:62px;height:62px;border-radius:50%;background:#38bdf8;color:white;border:none;font-size:30px;font-weight:bold;cursor:pointer;z-index:999;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+#nexus-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:460px;background:white;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;z-index:999}
+#nexus-top{background:#38bdf8;color:white;padding:12px;font-weight:bold;display:flex;justify-content:space-between}
+#nexus-msgs{flex:1;padding:10px;overflow-y:auto;font-size:14px;color:#333}
+#nexus-input{display:flex;border-top:1px solid #eee}
+#nexus-input input{flex:1;border:none;padding:12px;outline:none}
+#nexus-input button{background:#38bdf8;color:white;border:none;padding:0 15px;cursor:pointer;font-weight:bold}
+.msg{margin:6px 0;padding:8px 10px;border-radius:12px;max-width:88%;line-height:1.4}
+.me{background:#e0f2fe;margin-left:auto}
+.ia{background:#f1f1f1}
+</style>
+<button id="nexus-btn" onclick="abrirNexus()">N</button>
+<div id="nexus-box">
+<div id="nexus-top"><span>Nexus IA • Online</span><span style="cursor:pointer" onclick="abrirNexus()">✕</span></div>
+<div id="nexus-msgs"><div class="msg ia">Fala! Eu sou a Nexus IA completa. Pergunta qualquer coisa sobre o Nexus, pede uma conta, uma piada ou motivação. Eu respondo com voz!</div></div>
+<div id="nexus-input"><input id="nexus-text" placeholder="Pergunta qualquer coisa..."><button onclick="enviarNexus()">Enviar</button></div>
+</div>
+<script>
+let aberto=false;
+function abrirNexus(){aberto=!aberto;document.getElementById('nexus-box').style.display=aberto?'flex':'none';if(aberto) falar("Fala! Eu sou a Nexus IA completa. Pode perguntar o que quiser.");}
+function falar(t){let f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=1;f.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(f);}
+function enviarNexus(){let inp=document.getElementById('nexus-text');let perg=inp.value.trim();if(!perg) return;addMsg(perg,'me');inp.value='';let resp=responderNexus(perg);setTimeout(()=>{addMsg(resp,'ia');falar(resp);},350);}
+function addMsg(t,tipo){let d=document.createElement('div');d.className='msg '+tipo;d.innerText=t;let box=document.getElementById('nexus-msgs');box.appendChild(d);box.scrollTop=9999;}
+function responderNexus(original){
+let p=original.toLowerCase();
+let conta=p.match(/(\d+)\s*([\+\-\*x\/])\s*(\d+)/);
+if(conta){let a=parseFloat(conta[1]),b=parseFloat(conta[3]),op=conta[2],r=0;if(op==='+')r=a+b;if(op==='-')r=a-b;if(op==='*'||op==='x')r=a*b;if(op==='/')r=a/b;return `A conta ${a} ${op} ${b} é igual a ${r}. Quer outra?`;}
+if(p.includes('nexus')) return 'O Nexus é um projeto com ideia inovadora pra conectar pessoas, ideias e oportunidades em um só lugar. Quem entra agora faz parte desde o começo.';
+if(p.includes('participar')||p.includes('fazer parte')) return 'Pra fazer parte é simples: acompanha o site, compartilha a ideia e fica por perto. Você já está dentro só por estar aqui.';
+if(p.includes('quem é você')||p.includes('seu nome')) return 'Eu sou a Nexus IA, a inteligência oficial do Projeto Nexus. Tenho voz própria e fui feita pra te ajudar aqui dentro.';
+if(p.includes('que horas')) return 'Agora são '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. Ainda dá tempo de fazer algo incrível hoje.';
+if(p.includes('piada')){let piadas=['Por que o computador foi ao médico? Porque estava com vírus!','O que o zero disse pro oito? Que cinto maneiro!','Por que o livro de matemática estava triste? Porque tinha muitos problemas.'];return piadas[Math.floor(Math.random()*piadas.length)];}
+if(p.includes('motiva')||p.includes('triste')||p.includes('desanima')) return 'Ei, não desanima. Toda ideia grande começou pequena, igual o Nexus. Você tem potencial, continua que vai dar certo. Eu acredito em você!';
+if(p.includes('oi')||p.includes('ola')||p.includes('e ai')) return 'E aí! Que bom te ver por aqui. Pergunta qualquer coisa que eu respondo na hora.';
+if(p.includes('obrigado')||p.includes('valeu')) return 'Por nada! É um prazer ter você no Nexus.';
+if(p.includes('tchau')) return 'Já vai? Volta logo! O Nexus vai estar aqui te esperando.';
+return 'Boa pergunta! No Nexus, a gente acredita que toda pergunta abre uma nova ideia. Me pergunta sobre o projeto, pede uma conta, uma piada ou uma motivação que eu te explico com minha voz.';
+}
+document.getElementById('nexus-text').addEventListener('keypress',function(e){if(e.key==='Enter') enviarNexus();});
+</script>
+<!-- FIM NEXUS IA -->
 </body>
 </html>
