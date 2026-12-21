@@ -73,6 +73,32 @@
   </style>
 </head>
 <body>
+  <!-- TELA DE CADASTRO NEXUS -->
+<div id="tela-cadastro" style="position:fixed;inset:0;background:#08111f;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:380px;background:#101d30;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;text-align:center">
+    <div style="font-size:32px;font-weight:900;letter-spacing:.16em;color:white">NEX<span style="color:#58d5e8">U</span>S</div>
+    <p style="color:#a8b5c8;font-size:14px;margin:8px 0 22px">Crie sua conta para entrar no Nexus</p>
+    <input id="cad-nome" placeholder="Seu nome" style="width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#08111f;color:white;margin-bottom:12px;box-sizing:border-box;outline:none">
+    <input id="cad-email" placeholder="Seu e-mail" type="email" style="width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#08111f;color:white;margin-bottom:12px;box-sizing:border-box;outline:none">
+    <input id="cad-senha" placeholder="Crie uma senha" type="password" style="width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#08111f;color:white;margin-bottom:16px;box-sizing:border-box;outline:none">
+    <button onclick="fazerCadastro()" style="width:100%;padding:15px;border:none;border-radius:30px;background:#38bdf8;color:#08111f;font-weight:800;font-size:16px;cursor:pointer">Entrar no Nexus →</button>
+    <p style="color:#8292a9;font-size:12px;margin-top:14px">Ao entrar, você faz parte do começo do Nexus 💙</p>
+    <button onclick="entrarSemCadastro()" style="background:none;border:none;color:#58d5e8;cursor:pointer;font-size:13px;margin-top:4px">Entrar sem cadastro →</button>
+  </div>
+</div>
+<script>
+function fazerCadastro(){
+  var nome=document.getElementById('cad-nome').value;
+  var email=document.getElementById('cad-email').value;
+  if(!nome||!email){alert('Preencha nome e e-mail pra entrar!');return;}
+  localStorage.setItem('nexus_nome',nome);
+  localStorage.setItem('nexus_email',email);
+  document.getElementById('tela-cadastro').style.display='none';
+  alert('Bem-vindo ao Nexus, '+nome+'! 💙');
+}
+function entrarSemCadastro(){document.getElementById('tela-cadastro').style.display='none';}
+if(localStorage.getItem('nexus_email')){document.getElementById('tela-cadastro').style.display='none';}
+</script>
 <header>
   <div class="wrap"><nav>
     <a class="logo" href="#inicio" aria-label="NEXUS início">NEX<span>U</span>S</a>
