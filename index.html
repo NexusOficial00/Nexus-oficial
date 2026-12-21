@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -192,4 +193,10 @@ if(p.includes('tchau')) return 'Já vai? Volta logo! O Nexus vai estar aqui te e
 return 'Boa pergunta! No Nexus, a gente acredita que toda pergunta abre uma nova ideia. Me pergunta sobre o projeto, investimento, finanças, pede uma conta ou uma piada que eu te explico com minha voz.';
 }
 document.getElementById('nexus-text').addEventListener('keypress',function(e){if(e.key==='Enter') enviarNexus();});
-function mostrarInv(id,btn){document.querySelectorAll('.inv-box').forEach(b=>b.classList.remove('ativo'));document.querySelectorAll('.inv-tab').forEach(b=>b.
+function mostrarInv(id,btn){document.querySelectorAll('.inv-box').forEach(b=>b.classList.remove('ativo'));document.querySelectorAll('.inv-tab').forEach(b=>b.classList.remove('ativo'));document.getElementById('inv-'+id).classList.add('ativo');btn.classList.add('ativo');falar("Você escolheu o plano "+id+". Uma ótima escolha para crescer junto com o Nexus.");}
+function queroInvestir(plano){window.location.href="mailto:ProjetoNexusoficial00@gmail.com?subject="+encodeURIComponent("Quero investir - "+plano)+"&body="+encodeURIComponent("Olá! Quero investir no Projeto Nexus. Plano: "+plano);}
+const obsNexus=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visivel');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obsNexus.observe(el));
+</script>
+</body>
+</html>
