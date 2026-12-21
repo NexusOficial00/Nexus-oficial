@@ -224,5 +224,25 @@ function queroInvestir(plano){window.location.href="mailto:ProjetoNexusoficial00
 const obsNexus=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visivel');});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obsNexus.observe(el));
 </script>
+<!-- BOTÃO COMPARTILHAR NEXUS -->
+<div style="max-width:900px;margin:0 auto 40px;padding:0 20px;text-align:center">
+  <button onclick="compartilharNexus()" style="width:100%;max-width:400px;padding:16px;border:none;border-radius:30px;background:#25D366;color:white;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.2)">
+    📲 Compartilhar Nexus no WhatsApp
+  </button>
+  <p style="color:#a8b5c8;font-size:12px;margin-top:10px">Manda pra 2 amigos e faz o Nexus crescer junto com você 💙</p>
+</div>
+<script>
+function compartilharNexus(){
+  var texto = "Olha esse projeto que eu achei, chama NEXUS! Onde boas ideias se conectam e viram algo maior. Entra que tu chegou no começo: ";
+  var link = "https://nexusoficial00.github.io/Nexus-oficial/";
+  // Tenta compartilhar direto no celular
+  if(navigator.share){
+    navigator.share({title:'Nexus', text:texto, url:link});
+  } else {
+    // Se não der, abre o WhatsApp
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto + link), "_blank");
+  }
+}
+</script>
 </body>
 </html>
