@@ -141,5 +141,215 @@ return 'Boa pergunta! No Nexus, a gente acredita que toda pergunta abre uma nova
 document.getElementById('nexus-text').addEventListener('keypress',function(e){if(e.key==='Enter') enviarNexus();});
 </script>
 <!-- FIM NEXUS IA -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus - Onde boas ideias se conectam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',Arial,sans-serif;background:#f0f9ff;color:#1e293b}
+h1,h2,h3{font-family:'Poppins',Arial,sans-serif;letter-spacing:-.5px}
+/* TOPO */
+header{background:linear-gradient(135deg,#38bdf8,#0284c7);color:white;padding:65px 20px 55px;text-align:center}
+header h1{font-size:48px}
+header p{font-size:18px;max-width:620px;margin:12px auto;line-height:1.6}
+header .sub{font-size:14px;opacity:.9}
+.btn{background:white;color:#0284c7;padding:14px 28px;border-radius:30px;border:none;font-weight:800;font-size:16px;cursor:pointer;margin-top:18px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.aviso{display:inline-block;background:#0f172a;color:white;padding:10px 16px;border-radius:30px;font-size:13px;margin-top:15px}
+.aviso b{color:#38bdf8}
+/* SEÇÕES */
+section{max-width:900px;margin:0 auto;padding:40px 20px;text-align:center}
+section h2{font-size:30px;margin-bottom:12px;color:#0f172a}
+section h2 span{color:#0284c7}
+section p{font-size:16.5px;line-height:1.7;color:#475569}
+.cards{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.card{background:white;padding:22px;border-radius:18px;width:250px;box-shadow:0 10px 25px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+/* STATS */
+.nexus-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:10px auto;padding:0 20px}
+.stat{background:white;border-radius:20px;padding:20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+.stat b{font-size:32px;color:#0284c7;display:block}
+.stat span{font-size:13px;color:#64748b;font-weight:600}
+/* NOVIDADES */
+.nexus-novidades{max-width:1000px;margin:0 auto;padding:45px 20px;text-align:center;background:white;border-radius:25px;box-shadow:0 10px 25px rgba(0,0,0,.05)}
+.selo{display:inline-block;background:#38bdf8;color:white;font-size:12px;font-weight:bold;letter-spacing:1px;padding:7px 14px;border-radius:30px;margin-bottom:12px}
+.nov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px;text-align:left}
+.nov-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:22px;transition:.3s}
+.nov-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(2,132,199,.12)}
+.nov-card.destaque{border:2px solid #38bdf8;background:white}
+.nov-card .icone{width:48px;height:48px;border-radius:14px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px}
+.nov-card .data{font-size:12px;font-weight:bold;color:#0284c7}
+.nov-card h3{font-size:19px;margin:8px 0;color:#0f172a}
+.nov-card p{font-size:14.5px;line-height:1.6;color:#475569}
+.btn-nov{margin-top:14px;display:inline-block;background:#f0f9ff;color:#0284c7;font-weight:700;font-size:13px;padding:9px 14px;border-radius:30px;cursor:pointer}
+.nov-card.destaque .btn-nov{background:#38bdf8;color:white}
+/* DEPOIMENTOS */
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;text-align:left;margin-top:20px}
+.depo{background:white;padding:20px;border-radius:20px;border:1px solid #e2e8f0;box-shadow:0 10px 25px rgba(0,0,0,.05)}
+.depo p{font-size:14.5px;line-height:1.6;color:#334155}
+.depo .nome{margin-top:12px;font-weight:700;font-size:14px}
+.depo .cargo{font-size:12px;color:#0284c7;font-weight:700}
+/* INVESTIMENTO */
+.inv-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.inv-tab{border:1px solid #e2e8f0;background:white;padding:11px 20px;border-radius:30px;font-weight:700;cursor:pointer}
+.inv-tab.ativo{background:#0284c7;color:white}
+.inv-box{display:none;background:white;border-radius:24px;padding:28px 22px;max-width:700px;margin:0 auto;box-shadow:0 15px 35px rgba(0,0,0,.08);border:1px solid #e2e8f0;text-align:left}
+.inv-box.ativo{display:block}
+.inv-box .preco{font-size:36px;font-weight:800;color:#0284c7}
+.inv-box .preco small{font-size:14px;color:#64748b}
+.inv-box ul{list-style:none;margin:15px 0;line-height:1.9;font-size:15px;color:#334155}
+.inv-btn{width:100%;background:#38bdf8;color:white;border:none;padding:15px;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer}
+.inv-btn2{width:100%;background:#0f172a;color:white;border:none;padding:15px;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
+.inv-aviso{font-size:12px;color:#64748b;line-height:1.6;margin-top:14px;text-align:center}
+/* CTA */
+.nexus-cta{max-width:900px;margin:30px auto;background:linear-gradient(135deg,#38bdf8,#0284c7);border-radius:25px;padding:38px 22px;text-align:center;color:white}
+.nexus-cta h2{font-size:29px;line-height:1.2;color:white}
+.nexus-cta p{color:white;opacity:.95}
+/* FOOTER */
+.nexus-footer{background:#0f172a;color:white;padding:38px 20px;text-align:center;border-radius:25px 25px 0 0;margin-top:20px}
+.nexus-footer p{color:#cbd5e1;font-size:14.5px;line-height:1.6}
+.nexus-email{display:inline-block;background:white;color:#0284c7;font-weight:800;padding:13px 22px;border-radius:30px;margin-top:14px;text-decoration:none;font-size:15px}
+.nexus-footer small{display:block;margin-top:16px;color:#94a3b8;font-size:12px}
+/* IA */
+#nexus-btn{position:fixed;bottom:20px;right:20px;width:62px;height:62px;border-radius:50%;background:#38bdf8;color:white;border:none;font-size:30px;font-weight:bold;cursor:pointer;z-index:999;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+#nexus-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:460px;background:white;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;z-index:999}
+#nexus-top{background:#38bdf8;color:white;padding:12px;font-weight:bold;display:flex;justify-content:space-between}
+#nexus-msgs{flex:1;padding:10px;overflow-y:auto;font-size:14px;color:#333}
+#nexus-input{display:flex;border-top:1px solid #eee}
+#nexus-input input{flex:1;border:none;padding:12px;outline:none}
+#nexus-input button{background:#38bdf8;color:white;border:none;padding:0 15px;cursor:pointer;font-weight:bold}
+.msg{margin:6px 0;padding:8px 10px;border-radius:12px;max-width:88%;line-height:1.4}
+.me{background:#e0f2fe;margin-left:auto}
+.ia{background:#f1f1f1}
+.reveal{opacity:0;transform:translateY(25px);transition:all .7s ease}
+.reveal.visivel{opacity:1;transform:translateY(0)}
+@media(max-width:600px){.nexus-stats{grid-template-columns:1fr 1fr}header h1{font-size:38px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NEXUS</h1>
+<p>Onde boas ideias se conectam e viram algo maior.</p>
+<p class="sub">Bem-vindo ao começo de algo grande. Você chegou no início.</p>
+<button class="btn" onclick="abrirNexus()">Falar com a Nexus IA</button><br>
+<div class="aviso">🔥 <b>Projeto em crescimento</b> • Você chegou no começo do Nexus</div>
+</header>
+
+<section class="reveal">
+<h2>O que é o <span>Nexus?</span></h2>
+<p>O Nexus é um projeto com uma ideia inovadora, feito para conectar pessoas, ideias e oportunidades em um só lugar. Quando uma ideia boa encontra as pessoas certas, ela não fica só no papel — ela vira realidade.</p>
+</section>
+
+<div class="nexus-stats">
+<div class="stat reveal"><b><span class="contador" data-alvo="100">0</span>%</b><span>Ideia inovadora</span></div>
+<div class="stat reveal"><b><span class="contador" data-alvo="24">0</span>/7</b><span>Nexus IA sempre online</span></div>
+<div class="stat reveal"><b><span class="contador" data-alvo="1">0</span> só</b><span>Começo de algo grande</span></div>
+</div>
+
+<section class="reveal">
+<h2>Por que o Nexus <span>existe?</span></h2>
+<p>Porque muita ideia boa se perde por falta de espaço. O Nexus nasceu pra dar voz, visibilidade e um lugar pra quem quer criar algo novo. Aqui ninguém fica de fora. Todo mundo tem espaço pra participar, aprender e crescer junto.</p>
+</section>
+
+<section class="reveal">
+<h2>Como funciona?</h2>
+<div class="cards">
+<div class="card"><h3>1. Explore</h3><p>Entenda a ideia de forma fácil, sem complicação.</p></div>
+<div class="card"><h3>2. Conecte-se</h3><p>Conheça a comunidade e os projetos do Nexus.</p></div>
+<div class="card"><h3>3. Faça parte</h3><p>Acompanhe, compartilhe e cresça junto com a gente.</p></div>
+</div>
+</section>
+
+<section class="nexus-novidades reveal">
+<span class="selo">✦ ATUALIZADO AGORA</span>
+<h2>Novidades do <span>Nexus</span></h2>
+<p>O Nexus está crescendo a cada dia. Aqui você vê primeiro tudo que está acontecendo.</p>
+<div class="nov-grid">
+<div class="nov-card destaque reveal"><div class="icone">🤖</div><div class="data">NOVO • JÁ DISPONÍVEL</div><h3>Nexus IA chegou!</h3><p>O site agora tem sua própria inteligência artificial. Responde sobre o projeto, faz contas, conta piadas e fala com voz própria.</p><span class="btn-nov" onclick="abrirNexus()">Conversar com a IA →</span></div>
+<div class="nov-card reveal"><div class="icone">👥</div><div class="data">EM BREVE</div><h3>Comunidade Nexus</h3><p>Um espaço para quem tem ideia boa se conectar, trocar experiências e construir algo maior junto.</p><span class="btn-nov">Fica de olho 👀</span></div>
+<div class="nov-card reveal"><div class="icone">🚀</div><div class="data">EM BREVE</div><h3>Novos projetos</h3><p>Novos conteúdos e projetos dentro do Nexus. Quem chegou no começo vai ver tudo primeiro.</p><span class="btn-nov">Você faz parte 💙</span></div>
+</div>
+</section>
+
+<section>
+<h2 class="reveal">Quem entra, sente a diferença 💙</h2>
+<div class="depo-grid">
+<div class="depo reveal"><p>"Entrei pra ver o que era e fiquei. A ideia é simples de entender e dá vontade de fazer parte."</p><div class="nome">Visitante do Nexus</div><div class="cargo">⭐⭐⭐⭐⭐ • FAZ PARTE</div></div>
+<div class="depo reveal"><p>"A Nexus IA explica tudo na hora e ainda fala com voz. Nunca vi um projeto começar assim."</p><div class="nome">Primeiros visitantes</div><div class="cargo">⭐⭐⭐⭐⭐ • APROVADO</div></div>
+<div class="depo reveal"><p>"Dá pra sentir que é o começo de algo grande. Quem chega agora vai crescer junto."</p><div class="nome">Comunidade Nexus</div><div class="cargo">⭐⭐⭐⭐⭐ • JUNTOS</div></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Invista no <span>Nexus</span> 💙</h2>
+<p>Você não está só entrando em um site. Está entrando no começo de um projeto com ideia inovadora. Escolha como quer fazer parte.</p>
+<div class="inv-tabs">
+<button class="inv-tab ativo" onclick="mostrarInv('apoiador',this)">💙 Apoiador</button>
+<button class="inv-tab" onclick="mostrarInv('parceiro',this)">🚀 Parceiro</button>
+<button class="inv-tab" onclick="mostrarInv('investidor',this)">👑 Investidor</button>
+</div>
+<div id="inv-apoiador" class="inv-box ativo"><div class="preco">R$ 10 <small>/ apoio único</small></div><h3>Apoiador Nexus</h3><p>Para quem acredita na ideia e quer ajudar o projeto a crescer.</p><ul><li>✅ Seu nome na página de apoiadores</li><li>✅ Acesso às novidades antes de todo mundo</li><li>✅ Selo de Apoiador na comunidade</li><li>✅ Ajuda direta no crescimento do Nexus</li></ul><button class="inv-btn" onclick="queroInvestir('Apoiador - R$ 10')">Quero ser Apoiador 💙</button><p class="inv-aviso">Apoio para ajudar o projeto a crescer. Sem promessa de lucro.</p></div>
+<div id="inv-parceiro" class="inv-box"><div class="preco">R$ 50 <small>/ apoio único</small></div><h3>Parceiro Nexus</h3><p>Para quem quer estar mais perto e ter mais destaque.</p><ul><li>✅ Tudo do plano Apoiador</li><li>✅ Seu nome + link em destaque no site</li><li>✅ Grupo exclusivo de parceiros</li><li>✅ Participa das decisões das novidades</li></ul><button class="inv-btn" onclick="queroInvestir('Parceiro - R$ 50')">Quero ser Parceiro 🚀</button><p class="inv-aviso">Apoio para ajudar o projeto a crescer. Sem promessa de lucro.</p></div>
+<div id="inv-investidor" class="inv-box"><div class="preco">R$ 200 <small>/ ou valor a combinar</small></div><h3>Investidor Nexus</h3><p>Para quem quer investir de verdade no futuro do Nexus.</p><ul><li>✅ Tudo do plano Parceiro</li><li>✅ Conversa direta com o criador do Nexus</li><li>✅ Acompanha os próximos passos do projeto</li><li>✅ Nome como Investidor Oficial no site</li></ul><button class="inv-btn" onclick="queroInvestir('Investidor - R$ 200')">Quero ser Investidor 👑</button><button class="inv-btn2" onclick="abrirNexus()">Falar com a Nexus IA</button><p class="inv-aviso">Investimento é apoio ao crescimento. Não garantimos lucro ou retorno.</p></div>
+</section>
+
+<div class="nexus-cta reveal">
+<h2>Você já está dentro do Nexus.<br>Agora é só fazer parte da história.</h2>
+<p>Não precisa esperar ficar pronto. O Nexus cresce com quem acredita desde o começo — e você já está aqui.</p>
+<button onclick="abrirNexus()" style="background:white;color:#0284c7;border:none;padding:14px 28px;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer">Falar com a Nexus IA agora →</button><br><small style="display:block;margin-top:12px;opacity:.85">Grátis • Sem cadastro • Direto no site</small>
+</div>
+
+<footer class="nexus-footer">
+<h3>NEXUS <span style="color:#38bdf8">💙</span></h3>
+<p>Onde boas ideias se conectam e viram algo maior.<br>Quer investir, fazer parceria ou falar com o criador? Fala com a gente:</p>
+<a class="nexus-email" href="mailto:ProjetoNexusoficial00@gmail.com">📧 ProjetoNexusoficial00@gmail.com</a><br>
+<a class="nexus-email" style="background:#38bdf8;color:white" href="mailto:ProjetoNexusoficial00@gmail.com?subject=Quero investir no Projeto Nexus&body=Olá! Quero falar sobre o Projeto Nexus.">Quero investir / Fazer parceria →</a>
+<small>© 2026 Nexus • Feito com uma ideia inovadora • Todos os direitos reservados</small>
+</footer>
+
+<button id="nexus-btn" onclick="abrirNexus()">N</button>
+<div id="nexus-box">
+<div id="nexus-top"><span>Nexus IA • Online</span><span style="cursor:pointer" onclick="abrirNexus()">✕</span></div>
+<div id="nexus-msgs"><div class="msg ia">Fala! Eu sou a Nexus IA completa. Pergunta qualquer coisa sobre o Nexus, pede uma conta, uma piada ou motivação. Eu respondo com voz!</div></div>
+<div id="nexus-input"><input id="nexus-text" placeholder="Pergunta qualquer coisa..."><button onclick="enviarNexus()">Enviar</button></div>
+</div>
+
+<script>
+let aberto=false;
+function abrirNexus(){aberto=!aberto;document.getElementById('nexus-box').style.display=aberto?'flex':'none';if(aberto) falar("Fala! Eu sou a Nexus IA completa. Pode perguntar o que quiser.");}
+function falar(t){let f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=1;f.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(f);}
+function enviarNexus(){let inp=document.getElementById('nexus-text');let perg=inp.value.trim();if(!perg) return;addMsg(perg,'me');inp.value='';let resp=responderNexus(perg);setTimeout(()=>{addMsg(resp,'ia');falar(resp);},350);}
+function addMsg(t,tipo){let d=document.createElement('div');d.className='msg '+tipo;d.innerText=t;let box=document.getElementById('nexus-msgs');box.appendChild(d);box.scrollTop=9999;}
+function responderNexus(original){
+let p=original.toLowerCase();
+let conta=p.match(/(\d+)\s*([\+\-\*x\/])\s*(\d+)/);
+if(conta){let a=parseFloat(conta[1]),b=parseFloat(conta[3]),op=conta[2],r=0;if(op==='+')r=a+b;if(op==='-')r=a-b;if(op==='*'||op==='x')r=a*b;if(op==='/')r=a/b;return `A conta ${a} ${op} ${b} é igual a ${r}. Quer outra?`;}
+if(p.includes('nexus')) return 'O Nexus é um projeto com ideia inovadora pra conectar pessoas, ideias e oportunidades em um só lugar. Quem entra agora faz parte desde o começo.';
+if(p.includes('investir')||p.includes('investimento')||p.includes('apoiador')||p.includes('parceiro')||p.includes('investidor')) return 'Que massa que você quer investir! Temos Apoiador por 10 reais, Parceiro por 50 e Investidor por 200. Desce até a parte de investimento no site ou manda e-mail para Projeto Nexus oficial que o criador fala com você.';
+if(p.includes('email')||p.includes('e-mail')||p.includes('contato')) return 'O e-mail oficial do Nexus é Projeto Nexus oficial zero zero arroba gmail ponto com. Pode mandar lá que o criador responde.';
+if(p.includes('participar')||p.includes('fazer parte')) return 'Pra fazer parte é simples: acompanha o site, compartilha a ideia e fica por perto. Você já está dentro só por estar aqui.';
+if(p.includes('quem é você')||p.includes('seu nome')) return 'Eu sou a Nexus IA, a inteligência oficial do Projeto Nexus. Tenho voz própria e fui feita pra te ajudar aqui dentro.';
+if(p.includes('que horas')) return 'Agora são '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. Ainda dá tempo de fazer algo incrível hoje.';
+if(p.includes('piada')){let piadas=['Por que o computador foi ao médico? Porque estava com vírus!','O que o zero disse pro oito? Que cinto maneiro!','Por que o livro de matemática estava triste? Porque tinha muitos problemas.'];return piadas[Math.floor(Math.random()*piadas.length)];}
+if(p.includes('motiva')||p.includes('triste')||p.includes('desanima')) return 'Ei, não desanima. Toda ideia grande começou pequena, igual o Nexus. Você tem potencial, continua que vai dar certo. Eu acredito em você!';
+if(p.includes('oi')||p.includes('ola')||p.includes('e ai')) return 'E aí! Que bom te ver por aqui. Pergunta qualquer coisa que eu respondo na hora.';
+if(p.includes('obrigado')||p.includes('valeu')) return 'Por nada! É um prazer ter você no Nexus.';
+if(p.includes('tchau')) return 'Já vai? Volta logo! O Nexus vai estar aqui te esperando.';
+return 'Boa pergunta! No Nexus, a gente acredita que toda pergunta abre uma nova ideia. Me pergunta sobre o projeto, investimento, pede uma conta, uma piada ou uma motivação que eu te explico com minha voz.';
+}
+document.getElementById('nexus-text').addEventListener('keypress',function(e){if(e.key==='Enter') enviarNexus();});
+function mostrarInv(id,btn){document.querySelectorAll('.inv-box').forEach(b=>b.classList.remove('ativo'));document.querySelectorAll('.inv-tab').forEach(b=>b.classList.remove('ativo'));document.getElementById('inv-'+id).classList.add('ativo');btn.classList.add('ativo');falar("Você escolheu o plano "+id+". Uma ótima escolha para crescer junto com o Nexus.");}
+function queroInvestir(plano){let msg="Olá! Quero investir no Projeto Nexus. Plano escolhido: "+plano;falar("Ótima escolha! Vou te levar pra falar com o criador do Nexus sobre o plano "+plano);setTimeout(()=>{window.location.href="mailto:ProjetoNexusoficial00@gmail.com?subject="+encodeURIComponent("Quero investir no Projeto Nexus - "+plano)+"&body="+encodeURIComponent(msg);},1000);}
+const obsNexus=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visivel');});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obsNexus.observe(el));
+const contadores=document.querySelectorAll('.contador');
+const obsCont=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){let el=entry.target,alvo=+el.dataset.alvo,atual=0;let timer=setInterval(()=>{atual++;el.innerText=atual;if(atual>=alvo) clearInterval(timer);},25);obsCont.unobserve(el);}});},{threshold:0.5});
+contadores.forEach(c=>obsCont.observe(c));
+</script>
+</body>
+</html>
 </body>
 </html>
