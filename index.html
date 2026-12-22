@@ -1,303 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d35">
 <title>CATHEO | Sua ideia tem voz</title>
+<meta name="description" content="CATHEO: compartilhe, comente e apoie ideias. Toda ideia é bem-vinda.">
+<meta property="og:title" content="CATHEO | Sua ideia tem voz">
+<meta property="og:description" content="Compartilhe sua ideia e apoie as ideias dos outros.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/0284c7/ffffff?text=CATHEO+-+Sua+ideia+tem+voz">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{background:#f5f7fb;color:#172033}
-header{background:#101d35;color:white;padding:20px 7%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#60a5fa}
-header nav{display:flex;gap:20px}
-header a{color:#e2e8f0;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(135deg,#101d35,#1e4e87);color:white;padding:75px 20px 95px;text-align:center}
-.hero-content{max-width:800px;margin:auto}
-.etiqueta{display:inline-block;background:#ffffff18;border:1px solid #ffffff40;padding:9px 16px;border-radius:30px;font-size:12px;font-weight:bold;margin-bottom:25px}
-.hero h1{font-size:clamp(32px,5vw,49px);line-height:1.15;margin-bottom:20px}
-.hero p{color:#dbeafe;font-size:16px;line-height:1.8;max-width:680px;margin:auto}
-.hero-info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}
-.hero-info div{background:#ffffff15;border:1px solid #ffffff30;padding:12px 15px;border-radius:10px;font-size:13px}
-.botao-principal{background:white;color:#17417a;padding:16px 27px;border:0;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-.lema{margin-top:27px;color:#bfdbfe;font-size:14px;font-weight:bold}
-.container{max-width:1050px;padding:0 20px;margin:auto}
-.publicar{background:white;padding:30px;border-radius:20px;margin-top:-40px;position:relative;box-shadow:0 12px 40px #10204012}
-h2{font-size:24px;margin-bottom:9px}
-.sub{color:#718096;font-size:14px;line-height:1.7;margin-bottom:20px}
-input,select,textarea{width:100%;padding:15px;border:1px solid #dce3ed;border-radius:10px;margin-bottom:13px;font-size:15px;color:#172033;background:white;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#3b82f6}
-textarea{min-height:140px;resize:vertical}
-.btn{width:100%;padding:16px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-.mural{padding-top:60px;padding-bottom:65px}
-.mural-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:20px}
-.busca{max-width:300px;margin:0}
-.filtros{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
-.filtros button{background:white;border:1px solid #dce3ed;color:#475569;padding:10px 16px;border-radius:30px;cursor:pointer}
-.filtros button.ativo{background:#2563eb;color:white;border-color:#2563eb}
-.contador{color:#718096;font-size:14px;margin-bottom:17px}
-.ideia{background:white;border:1px solid #e7ebf2;border-radius:16px;padding:23px;margin-bottom:15px;overflow-wrap:anywhere}
-.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.autor{font-size:14px;font-weight:bold}
-.categoria{background:#eff6ff;color:#2563eb;padding:7px 11px;border-radius:20px;font-size:12px}
-.titulo{font-size:19px;margin:17px 0 10px}
-.descricao{color:#536176;font-size:14px;line-height:1.8;white-space:pre-wrap}
-.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.acoes button{background:#f1f5f9;color:#334155;border:0;padding:11px 16px;border-radius:9px;cursor:pointer}
-.acoes button.apoiar{background:#eff6ff;color:#2563eb}
-.vazio{text-align:center;background:white;border-radius:16px;padding:45px 20px;color:#718096;line-height:1.8}
-.sobre{background:white;padding:30px;border-radius:18px;margin-bottom:55px;line-height:1.8}
-.sobre p{color:#536176;font-size:14px}
-footer{background:#101d35;color:#aab8cc;padding:40px 20px;text-align:center;font-size:13px;line-height:2}
-footer strong{color:white;font-size:23px;letter-spacing:2px}
-@media(max-width:650px){
-header{padding:17px 20px}
-header nav{gap:12px}
-header nav a{font-size:12px}
-.hero{padding:60px 20px 85px}
-.publicar{padding:22px}
-.busca{max-width:none}
-.mural-top{align-items:stretch}
-.ideia{padding:19px}
-}
+body{background:#f8fafc;color:#0f172a;padding-bottom:40px}
+header{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;padding:30px 20px 40px;text-align:center;border-radius:0 0 30px 30px}
+header h1{font-size:32px} header p{opacity:.95;margin-top:8px}
+.topbar{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto;padding:0 10px}
+.topbar button{width:auto;padding:9px 16px;border:none;border-radius:20px;font-weight:700;cursor:pointer;background:#fff;color:#0284c7}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.06);margin-bottom:18px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:12px;font-size:15px}
+textarea{min-height:90px}
+.btn{background:#0284c7;color:#fff;border:none;padding:14px;border-radius:30px;font-weight:800;font-size:16px;cursor:pointer;width:100%}
+.btn2{background:#f1f5f9;border:none;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:700}
+.ideia{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;border:1px solid #e2e8f0}
+.ideia b{font-size:16px}.ideia p{margin:10px 0;line-height:1.6;color:#334155}
+.tag{background:#e0f2fe;color:#0284c7;font-size:12px;padding:5px 10px;border-radius:20px;font-weight:700}
+.flex{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+small{color:#64748b} .admin{color:#dc2626;font-weight:700}
+footer{text-align:center;color:#94a3b8;font-size:13px;line-height:1.8;padding:20px}
+footer a{color:#0284c7;cursor:pointer;text-decoration:underline}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);padding:20px;overflow:auto}
+.modal>div{background:#fff;max-width:700px;margin:30px auto;padding:22px;border-radius:20px;line-height:1.7}
+.modal h2{margin-bottom:10px}.modal p{margin-bottom:10px;color:#334155;font-size:14.5px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">CATHEO<span>.</span></div>
-<nav>
-<a href="#inicio">Início</a>
-<a href="#publicar">Publicar</a>
-<a href="#mural">Explorar</a>
-</nav>
+<div class="topbar"><b>CATHEO</b><button id="btnLogin" onclick="login()">Entrar com Google</button></div>
+<h1 style="margin-top:20px">🏠 Sua ideia tem voz</h1>
+<p>Aqui nenhuma ideia é boba. Compartilhe, apoie e acolha.</p>
 </header>
-
-<section class="hero" id="inicio">
-<div class="hero-content">
-<div class="etiqueta">💡 UMA COMUNIDADE PARA TODOS</div>
-<h1>Sua ideia merece sair da sua cabeça e encontrar o mundo.</h1>
-<p>O CATHEO é uma comunidade aberta para pessoas compartilharem pensamentos, projetos, sugestões e soluções. Aqui você pode apresentar o que gostaria de criar, mudar ou melhorar e conhecer ideias de pessoas de diferentes lugares.</p>
-<div class="hero-info">
-<div>💡 Compartilhe ideias</div>
-<div>💬 Conheça opiniões</div>
-<div>💙 Apoie propostas</div>
-<div>🚀 Ajude ideias a crescer</div>
+<div class="wrap">
+<div class="card">
+<h2>💡 Deixe sua ideia</h2>
+<p><small>Você precisa entrar com Google para publicar. Isso evita spam e protege a comunidade.</small></p><br>
+<input id="titulo" placeholder="Título da sua ideia">
+<select id="cat"><option>Projeto</option><option>História</option><option>Ajuda</option><option>Jogo</option><option>Outro</option></select>
+<textarea id="texto" placeholder="Conta sua ideia do seu jeito..."></textarea>
+<button class="btn" onclick="publicar()">Publicar minha ideia →</button>
+<div id="aviso" style="margin-top:10px;color:#dc2626;font-weight:700"></div>
 </div>
-<button class="botao-principal" onclick="document.getElementById('publicar').scrollIntoView({behavior:'smooth'})">Compartilhar minha ideia →</button>
-<div class="lema">Seu pensamento tem espaço. Sua ideia tem voz.</div>
-</div>
-</section>
-
-<main class="container">
-<section class="publicar" id="publicar">
-<h2>💡 Compartilhe sua ideia</h2>
-<p class="sub">Não precisa ter um projeto pronto. Conte o que você gostaria que existisse, o que poderia melhorar ou aquilo que imaginou. Aqui sua ideia tem espaço.</p>
-<form id="formIdeia">
-<input id="nome" maxlength="40" placeholder="Seu nome ou apelido (opcional)">
-<input id="titulo" maxlength="90" placeholder="Qual é o título da sua ideia?" required>
-<select id="categoria">
-<option value="Tecnologia">💻 Tecnologia</option>
-<option value="Projetos">💡 Projetos</option>
-<option value="Educação">📚 Educação</option>
-<option value="Comunidade">🤝 Comunidade</option>
-<option value="Negócios">🚀 Negócios</option>
-<option value="Criatividade">🎨 Criatividade</option>
-<option value="Cotidiano">🏡 Cotidiano</option>
-<option value="Outros">✨ Outros</option>
-</select>
-<textarea id="texto" maxlength="2000" placeholder="Explique sua ideia. O que você gostaria de criar, mudar ou melhorar?" required></textarea>
-<button class="btn" type="submit">Publicar minha ideia →</button>
-</form>
-</section>
-
-<section class="mural" id="mural">
-<div class="mural-top">
-<div>
-<h2>Mural de ideias</h2>
-<p class="sub">Descubra o que outras pessoas estão imaginando. Uma ideia pode inspirar muitas outras.</p>
-</div>
-<input class="busca" id="busca" placeholder="🔎 Pesquisar ideias...">
-</div>
-<div class="filtros" id="filtros">
-<button class="ativo" data-cat="Todas">Todas</button>
-<button data-cat="Tecnologia">Tecnologia</button>
-<button data-cat="Projetos">Projetos</button>
-<button data-cat="Educação">Educação</button>
-<button data-cat="Comunidade">Comunidade</button>
-<button data-cat="Negócios">Negócios</button>
-<button data-cat="Criatividade">Criatividade</button>
-<button data-cat="Cotidiano">Cotidiano</button>
-<button data-cat="Outros">Outros</button>
-</div>
-<div class="contador" id="contador"></div>
-<div id="lista"></div>
-</section>
-
-<section class="sobre">
-<h2>Por que o CATHEO existe?</h2>
-<p>Muitas pessoas têm ideias, sugestões e pensamentos que poderiam fazer a diferença, mas nem sempre encontram um lugar para compartilhá-los.</p>
-<br>
-<p>O CATHEO nasceu para oferecer esse espaço. Queremos aproximar pessoas, incentivar a criatividade e permitir que diferentes ideias sejam conhecidas, discutidas e apoiadas.</p>
-<br>
-<p>Você pode sugerir uma melhoria para sua cidade, imaginar um aplicativo, apresentar um projeto, propor uma solução para um problema ou simplesmente compartilhar algo que gostaria que existisse.</p>
-<br>
-<p>Não é necessário ter experiência, dinheiro ou um projeto pronto. Basta ter algo que queira compartilhar.</p>
-<br>
-<strong>CATHEO: Seu pensamento tem espaço. Sua ideia tem voz.</strong>
-</section>
-</main>
-
+<div id="lista"><p style="text-align:center;color:#64748b">Carregando ideias...</p></div>
 <footer>
-<strong>CATHEO.</strong><br>
-Ideias que conectam o mundo.<br>
-Um espaço aberto para imaginar, compartilhar e construir.<br>
-© 2026 CATHEO. Todos os direitos reservados.
+<a onclick="abrirModal('termos')">Termos de Uso</a> • <a onclick="abrirModal('privacidade')">Privacidade (LGPD)</a><br>
+CATHEO - Feito para acolher ideias.<br>Contato: <b>[COLOQUE SEU E-MAIL AQUI]</b>
 </footer>
+</div>
 
+<!-- MODAL TERMOS / PRIVACIDADE -->
+<div class="modal" id="modal"><div>
+<h2 id="modalTitulo"></h2><div id="modalTexto"></div>
+<button class="btn" onclick="fecharModal()">Fechar</button>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const CHAVE='catheo_ideias_v2';
-let ideias=[];
+// ▼▼▼ COLA SEU firebaseConfig AQUI ▼▼▼
+const firebaseConfig = COLA_SEU_FIREBASECONFIG_AQUI;
+// ▲▲▲ EXEMPLO: {apiKey:"...", authDomain:"...", projectId:"...", ...}
+// COLOQUE O E-MAIL DO ADMIN (VOCÊ) AQUI:
+const ADMIN_EMAIL = "COLOQUE_SEU_EMAIL_DE_ADMIN_AQUI";
 
-try{
-const dados=JSON.parse(localStorage.getItem(CHAVE)||'[]');
-if(Array.isArray(dados))ideias=dados;
-}catch(e){ideias=[]}
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+let userAtual = null;
 
-let filtro='Todas';
-let pesquisa='';
-
-const lista=document.getElementById('lista');
-const contador=document.getElementById('contador');
-
-function salvar(){
-try{
-localStorage.setItem(CHAVE,JSON.stringify(ideias));
-return true;
-}catch(e){
-alert('Não foi possível salvar. Verifique o espaço disponível no navegador.');
-return false;
+function login(){
+  const prov = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(prov).catch(e=>alert("Não deu pra entrar: "+e.message));
 }
-}
-
-function criar(tag,classe,texto){
-const el=document.createElement(tag);
-if(classe)el.className=classe;
-if(texto!==undefined)el.textContent=texto;
-return el;
-}
-
-document.getElementById('formIdeia').addEventListener('submit',function(e){
-e.preventDefault();
-
-const nome=document.getElementById('nome').value.trim()||'Anônimo';
-const titulo=document.getElementById('titulo').value.trim();
-const texto=document.getElementById('texto').value.trim();
-const categoria=document.getElementById('categoria').value;
-
-if(!titulo||!texto){
-alert('Preencha o título e a descrição da ideia.');
-return;
-}
-
-ideias.unshift({
-id:Date.now().toString()+Math.random().toString(36).slice(2),
-nome:nome,
-titulo:titulo,
-texto:texto,
-categoria:categoria,
-apoios:0
+function sair(){ auth.signOut(); }
+auth.onAuthStateChanged(u=>{
+  userAtual = u;
+  document.getElementById('btnLogin').innerText = u ? "Sair ("+u.displayName+")" : "Entrar com Google";
+  document.getElementById('btnLogin').onclick = u ? sair : login;
+  carregar();
 });
 
-if(!salvar()){
-ideias.shift();
-return;
-}
-
-this.reset();
-filtro='Todas';
-pesquisa='';
-document.getElementById('busca').value='';
-document.querySelectorAll('#filtros button').forEach(b=>{
-b.classList.toggle('ativo',b.dataset.cat==='Todas');
-});
-mostrar();
-
-alert('Sua ideia foi publicada neste dispositivo! 💙');
-document.getElementById('mural').scrollIntoView({behavior:'smooth'});
-});
-
-function mostrar(){
-lista.replaceChildren();
-
-const filtradas=ideias.filter(i=>{
-const cat=filtro==='Todas'||i.categoria===filtro;
-const termo=(i.titulo+' '+i.texto+' '+i.nome).toLowerCase();
-return cat&&termo.includes(pesquisa.toLowerCase());
-});
-
-contador.textContent=filtradas.length+' ideias encontradas';
-
-if(filtradas.length===0){
-const vazio=criar('div','vazio');
-vazio.appendChild(criar('strong','','Ainda não encontramos ideias por aqui.'));
-vazio.appendChild(document.createTextNode(
-ideias.length===0?
-'Que tal ser a primeira pessoa a compartilhar uma ideia? 💡':
-'Tente outra pesquisa ou categoria.'
-));
-lista.appendChild(vazio);
-return;
-}
-
-filtradas.forEach(i=>{
-const card=criar('article','ideia');
-const topo=criar('div','topo');
-
-topo.appendChild(criar('span','autor',i.nome));
-topo.appendChild(criar('span','categoria',i.categoria));
-card.appendChild(topo);
-card.appendChild(criar('h3','titulo',i.titulo));
-card.appendChild(criar('p','descricao',i.texto));
-
-const acoes=criar('div','acoes');
-const apoiar=criar('button','apoiar','💙 Apoiar · '+(i.apoios||0));
-
-apoiar.addEventListener('click',()=>{
-i.apoios=(i.apoios||0)+1;
-if(salvar())mostrar();
-else i.apoios--;
-});
-
-acoes.appendChild(apoiar);
-card.appendChild(acoes);
-lista.appendChild(card);
-});
-}
-
-document.getElementById('filtros').addEventListener('click',e=>{
-const botao=e.target.closest('button[data-cat]');
-if(!botao)return;
-
-filtro=botao.dataset.cat;
-
-document.querySelectorAll('#filtros button').forEach(b=>{
-b.classList.toggle('ativo',b===botao);
-});
-
-mostrar();
-});
-
-document.getElementById('busca').addEventListener('input',e=>{
-pesquisa=e.target.value;
-mostrar();
-});
-
-mostrar();
-</script>
-
-</body>
-</html>
+async function publicar(){
+  if(!userAtual){ document.getElementById('aviso').innerText="Entra com Google primeiro pra publicar 💙"; return; }
+  let titulo=document.getElementById('titulo').value.trim();
+  let texto=document.getElementById('texto').value.trim();
+  let cat=document.getElementById('cat').value;
+  if(!titulo||!texto){ alert("Coloca título e ideia"); return; }
+  await db.collection("ideias").add({
+    titulo, texto, cat,
+    nome: userAtual.displayName, email: userAtual.email, foto: userAtual.photoURL||"",
+    apoios: 0, apoiadores: [], criado: new Date(), comentarios: []
